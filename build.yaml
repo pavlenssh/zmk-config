@@ -10,12 +10,22 @@
 #   - board: bdn9_rev2
 #   - board: nice_nano_v2
 #     shield: reviung41
-#
 ---
 include:
+  # 1. Прошивка для донгла (собираем под nice_nano//zmk, так как на плате стоит его загрузчик)
+  - board: nice_nano//zmk
+    shield: corne_dongle
+
+  # 2. Левая половина (переводим в режим Peripheral)
   - board: nice_nano//zmk
     shield: corne_left nice_view_adapter nice_view
+    cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+
+  # 3. Правая половина (остается Peripheral)
   - board: nice_nano//zmk
     shield: corne_right nice_view_adapter nice_view
+    cmake-args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+
+  # 4. Прошивка для сброса старых привязок Bluetooth (теперь одна общая для всех)
   - board: nice_nano//zmk
     shield: settings_reset
