@@ -5,7 +5,8 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      # Зафиксированная версия, с которой проверена сборка dongle.
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
   self:
     path: config

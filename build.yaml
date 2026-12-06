@@ -15,6 +15,8 @@ include:
   # 1. Прошивка для донгла (собираем под nice_nano//zmk, так как на плате стоит его загрузчик)
   - board: nice_nano//zmk
     shield: corne_dongle
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
 
   # 2. Левая половина (переводим в режим Peripheral)
   - board: nice_nano//zmk
